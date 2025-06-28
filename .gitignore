@@ -1,0 +1,75 @@
+# ========================
+# Node.js Git Ignore File
+# ========================
+
+# Thư mục dependencies
+node_modules/
+
+# Thư mục logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Hệ thống tạm
+dist/
+build/
+.tmp/
+temp/
+.cache/
+.cache-loader/
+coverage/
+
+# Output tạm của test
+test-output/
+
+# Môi trường runtime
+.env
+.env.*.local
+
+# IDE và hệ thống
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Hệ thống lockfile nếu không dùng
+# Chỉ giữ 1: package-lock.json, yarn.lock, hoặc pnpm-lock.yaml
+# Ví dụ nếu bạn dùng npm, bỏ comment dòng dưới:
+# yarn.lock
+# pnpm-lock.yaml
+
+# TypeScript (nếu dùng)
+*.tsbuildinfo
+
+# Optional: Nếu bạn dùng PM2
+pids/
+*.pid
+*.seed
+
+# Optional: Nếu bạn dùng Next.js
+.next/
+
+# Optional: Nếu bạn dùng Nuxt.js
+.nuxt/
+
+# Optional: Nếu bạn dùng SvelteKit
+.svelte-kit/
+
+# Optional: Nếu bạn dùng Remix
+build/
+
+# Optional: Nếu dùng Firebase
+.firebase/
+
+# Optional: Nếu dùng vercel/Netlify
+.vercel/
+.netlify/
+
+# Optional: Nếu có custom docker setup
+docker-compose.override.yml
+
+# Optional: Nếu build bằng webpack
+webpack-stats.json
