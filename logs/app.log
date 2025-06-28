@@ -1,0 +1,258 @@
+{"timestamp":"2025-06-28 09:36:48","level":"info","message":"Configuration validated successfully"}
+{"timestamp":"2025-06-28 09:36:48","level":"info","message":"🚀 WireGuard Firebase Server started","port":3000,"environment":"development","version":"1.0.0","api":{"health":"http://localhost:3000/api/health","documentation":"http://localhost:3000/"}}
+{"timestamp":"2025-06-28 09:36:48","level":"info","message":"Devices file not found, starting with empty array"}
+{"timestamp":"2025-06-28 09:36:48","level":"info","message":"Users file not found, starting with empty array"}
+{"timestamp":"2025-06-28 09:36:48","level":"info","message":"Storage service initialized","devices":0,"users":0}
+{"timestamp":"2025-06-28 09:36:53","level":"info","message":"::1 - - [28/Jun/2025:09:36:53 +0000] \"GET /api/health HTTP/1.1\" 200 113 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:36:58","level":"info","message":"::1 - - [28/Jun/2025:09:36:58 +0000] \"GET / HTTP/1.1\" 200 1248 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:37:15","level":"info","message":"SIGTERM received, shutting down gracefully"}
+{"timestamp":"2025-06-28 09:40:13","level":"info","message":"Configuration validated successfully"}
+{"timestamp":"2025-06-28 09:40:13","level":"info","message":"🚀 WireGuard Firebase Server started","port":3000,"environment":"development","version":"1.0.0","api":{"health":"http://localhost:3000/api/health","documentation":"http://localhost:3000/"}}
+{"timestamp":"2025-06-28 09:40:13","level":"info","message":"Devices file not found, starting with empty array"}
+{"timestamp":"2025-06-28 09:40:13","level":"info","message":"Users file not found, starting with empty array"}
+{"timestamp":"2025-06-28 09:40:13","level":"info","message":"Storage service initialized","devices":0,"users":0}
+{"timestamp":"2025-06-28 09:40:29","level":"info","message":"::1 - - [28/Jun/2025:09:40:29 +0000] \"GET /api/health HTTP/1.1\" 200 113 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:40:38","level":"info","message":"::1 - - [28/Jun/2025:09:40:38 +0000] \"GET /api/devices HTTP/1.1\" 401 137 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:40:46","level":"info","message":"::1 - - [28/Jun/2025:09:40:46 +0000] \"GET /api/devices?user_id=test123 HTTP/1.1\" 401 116 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:41:05","level":"info","message":"API access granted"}
+{"timestamp":"2025-06-28 09:41:05","level":"error","message":"Error getting devices: Failed to get peers with status: Error: Failed to read peers from config: Error: EACCES: permission denied, open '/etc/wireguard/wg0.conf'","stack":"Error: Failed to get peers with status: Error: Failed to read peers from config: Error: EACCES: permission denied, open '/etc/wireguard/wg0.conf'\n    at getAllPeersWithStatus (/home/ubuntu/wireguard/dist/utils/wireguard.js:253:15)\n    at DeviceController.getDevices (/home/ubuntu/wireguard/dist/controllers/device.js:35:67)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)"}
+{"timestamp":"2025-06-28 09:41:05","level":"info","message":"::1 - - [28/Jun/2025:09:41:05 +0000] \"GET /api/devices?user_id=test123 HTTP/1.1\" 500 127 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:41:31","level":"info","message":"API access granted"}
+{"timestamp":"2025-06-28 09:41:31","level":"info","message":"::1 - - [28/Jun/2025:09:41:31 +0000] \"GET /api/devices?user_id=test123 HTTP/1.1\" 200 108 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:41:45","level":"info","message":"API access granted"}
+{"timestamp":"2025-06-28 09:41:45","level":"info","message":"Device created:","deviceId":"mcg1xmf7ngrqgexgs5k","userId":"test123"}
+{"timestamp":"2025-06-28 09:41:45","level":"info","message":"Device generated successfully:","userId":"test123","deviceId":"mcg1xmf7ngrqgexgs5k","deviceName":"Test iPhone","wireguardIP":"10.0.0.2"}
+{"timestamp":"2025-06-28 09:41:45","level":"info","message":"::1 - - [28/Jun/2025:09:41:45 +0000] \"POST /api/devices/generate HTTP/1.1\" 201 429 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:41:55","level":"info","message":"API access granted"}
+{"timestamp":"2025-06-28 09:41:55","level":"error","message":"Error getting devices: Failed to get peers with status: Error: Failed to read peers from config: Error: EACCES: permission denied, open '/etc/wireguard/wg0.conf'","stack":"Error: Failed to get peers with status: Error: Failed to read peers from config: Error: EACCES: permission denied, open '/etc/wireguard/wg0.conf'\n    at getAllPeersWithStatus (/home/ubuntu/wireguard/dist/utils/wireguard.js:253:15)\n    at DeviceController.getDevices (/home/ubuntu/wireguard/dist/controllers/device.js:35:67)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)"}
+{"timestamp":"2025-06-28 09:41:55","level":"info","message":"::1 - - [28/Jun/2025:09:41:55 +0000] \"GET /api/devices?user_id=test123 HTTP/1.1\" 500 127 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:42:08","level":"info","message":"API access granted"}
+{"timestamp":"2025-06-28 09:42:08","level":"info","message":"::1 - - [28/Jun/2025:09:42:08 +0000] \"GET /api/devices?user_id=test123 HTTP/1.1\" 200 399 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:42:20","level":"info","message":"API access granted"}
+{"timestamp":"2025-06-28 09:42:20","level":"info","message":"Device updated:","deviceId":"mcg1xmf7ngrqgexgs5k"}
+{"timestamp":"2025-06-28 09:42:20","level":"info","message":"::1 - - [28/Jun/2025:09:42:20 +0000] \"POST /api/devices/mcg1xmf7ngrqgexgs5k/config HTTP/1.1\" 200 9628 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:42:33","level":"info","message":"Webhook authentication successful"}
+{"timestamp":"2025-06-28 09:42:33","level":"info","message":"Webhook received:","action":"delete_user","user_id":"test123","reason":"Subscription expired"}
+{"timestamp":"2025-06-28 09:42:33","level":"info","message":"Removed peer from WireGuard:","deviceId":"mcg1xmf7ngrqgexgs5k","publicKey":"D5k1jTlOGl8tG0T/RE9fEzBb7zQPDyqwN+IOQC2iKCI="}
+{"timestamp":"2025-06-28 09:42:33","level":"info","message":"Devices deleted for user:","userId":"test123","deletedCount":1}
+{"timestamp":"2025-06-28 09:42:33","level":"info","message":"User deleted successfully:","userId":"test123","reason":"Subscription expired","devicesDeleted":1}
+{"timestamp":"2025-06-28 09:42:33","level":"info","message":"::1 - - [28/Jun/2025:09:42:33 +0000] \"POST /api/webhook HTTP/1.1\" 200 107 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:42:43","level":"info","message":"API access granted"}
+{"timestamp":"2025-06-28 09:42:43","level":"error","message":"Error getting devices: Failed to get peers with status: Error: Failed to read peers from config: Error: EACCES: permission denied, open '/etc/wireguard/wg0.conf'","stack":"Error: Failed to get peers with status: Error: Failed to read peers from config: Error: EACCES: permission denied, open '/etc/wireguard/wg0.conf'\n    at getAllPeersWithStatus (/home/ubuntu/wireguard/dist/utils/wireguard.js:253:15)\n    at DeviceController.getDevices (/home/ubuntu/wireguard/dist/controllers/device.js:35:67)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)"}
+{"timestamp":"2025-06-28 09:42:43","level":"info","message":"::1 - - [28/Jun/2025:09:42:43 +0000] \"GET /api/devices?user_id=test123 HTTP/1.1\" 500 127 \"-\" \"curl/8.5.0\""}
+{"timestamp":"2025-06-28 09:42:49","level":"info","message":"SIGTERM received, shutting down gracefully"}
+{"level":"info","message":"🚀 WireGuard Proxy Server running on port 3000","service":"wireguard-server","timestamp":"2025-06-28T10:08:48.914Z"}
+{"level":"info","message":"📊 Health check: http://localhost:3000/health","service":"wireguard-server","timestamp":"2025-06-28T10:08:48.918Z"}
+{"level":"info","message":"🔗 Create peer: POST http://localhost:3000/api/create","service":"wireguard-server","timestamp":"2025-06-28T10:08:48.919Z"}
+{"level":"info","message":"❌ Delete peer: POST http://localhost:3000/api/delete","service":"wireguard-server","timestamp":"2025-06-28T10:08:48.920Z"}
+{"level":"info","message":"🚀 WireGuard Proxy Server running on port 3000","service":"wireguard-server","timestamp":"2025-06-28T10:09:08.812Z"}
+{"level":"info","message":"📊 Health check: http://localhost:3000/health","service":"wireguard-server","timestamp":"2025-06-28T10:09:08.815Z"}
+{"level":"info","message":"🔗 Create peer: POST http://localhost:3000/api/create","service":"wireguard-server","timestamp":"2025-06-28T10:09:08.816Z"}
+{"level":"info","message":"❌ Delete peer: POST http://localhost:3000/api/delete","service":"wireguard-server","timestamp":"2025-06-28T10:09:08.816Z"}
+{"clientIP":"10.0.0.2","level":"info","message":"Peer created successfully:","name":"Test Device","publicKey":"aWA2QT5CATI7R7RYXbFDL2ya2+WL49QVN4zRoatxbUY=","service":"wireguard-server","timestamp":"2025-06-28T10:09:22.018Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"aWA2QT5CATI7R7RYXbFDL2ya2+WL49QVN4zRoatxbUY=","service":"wireguard-server","timestamp":"2025-06-28T10:09:34.075Z"}
+{"clientIP":"10.0.0.2","level":"info","message":"Peer created successfully:","name":"Test Device","publicKey":"cihPuJYQfl/malDAfg4fqnv8jW5hKgIJL+VNptVA2nU=","service":"wireguard-server","timestamp":"2025-06-28T10:15:38.376Z"}
+{"clientIP":"10.0.0.2","level":"info","message":"Peer created successfully:","name":"Test Device","publicKey":"4VciX42jlIhxRO9YWta2SSmr6dFGrq8cOf4BBNWrVQM=","service":"wireguard-server","timestamp":"2025-06-28T10:16:12.597Z"}
+{"level":"info","message":"🚀 WireGuard Proxy Server running on port 3000","service":"wireguard-server","timestamp":"2025-06-28T10:20:49.393Z"}
+{"level":"info","message":"📊 Health check: http://localhost:3000/health","service":"wireguard-server","timestamp":"2025-06-28T10:20:49.396Z"}
+{"level":"info","message":"🔗 Create peer: POST http://localhost:3000/api/create","service":"wireguard-server","timestamp":"2025-06-28T10:20:49.397Z"}
+{"level":"info","message":"❌ Delete peer: POST http://localhost:3000/api/delete","service":"wireguard-server","timestamp":"2025-06-28T10:20:49.397Z"}
+{"level":"info","message":"🐛 Debug status: GET http://localhost:3000/api/debug","service":"wireguard-server","timestamp":"2025-06-28T10:20:49.398Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: zz7G1RITpcWey/6Y80g51SZT4SRPuavK8oqxFi/DOUQ=\n  allowed ips: 10.0.0.4/32\n\npeer: cihPuJYQfl/malDAfg4fqnv8jW5hKgIJL+VNptVA2nU=\n  allowed ips: (none)\n\npeer: 4VciX42jlIhxRO9YWta2SSmr6dFGrq8cOf4BBNWrVQM=\n  allowed ips: 10.0.0.2/32\n","timestamp":"2025-06-28T10:20:56.530Z"}
+{"assignedIPs":["10.0.0.4","10.0.0.2"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:20:56.532Z"}
+{"level":"info","message":"Cleaning up peer with no allowed IPs:","publicKey":"cihPuJYQfl/malDAfg4fqnv8jW5hKgIJL+VNptVA2nU=","service":"wireguard-server","timestamp":"2025-06-28T10:20:56.547Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"JTQ+wAb8nbrU0FCcXtsPWBlHA8shTRhGAGvW5POce3k=","service":"wireguard-server","timestamp":"2025-06-28T10:21:21.334Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: zz7G1RITpcWey/6Y80g51SZT4SRPuavK8oqxFi/DOUQ=\n  allowed ips: 10.0.0.4/32\n\npeer: 4VciX42jlIhxRO9YWta2SSmr6dFGrq8cOf4BBNWrVQM=\n  allowed ips: 10.0.0.2/32\n","timestamp":"2025-06-28T10:21:21.349Z"}
+{"assignedIPs":["10.0.0.4","10.0.0.2"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:21:21.350Z"}
+{"assignedIPs":["10.0.0.4","10.0.0.2"],"clientIP":"10.0.0.3","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:21:21.350Z"}
+{"level":"info","message":"Successfully added peer to WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:21:21.411Z"}
+{"clientIP":"10.0.0.3","level":"info","message":"Peer created successfully:","name":"Test Sequence","publicKey":"JTQ+wAb8nbrU0FCcXtsPWBlHA8shTRhGAGvW5POce3k=","service":"wireguard-server","timestamp":"2025-06-28T10:21:21.533Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: zz7G1RITpcWey/6Y80g51SZT4SRPuavK8oqxFi/DOUQ=\n  allowed ips: 10.0.0.4/32\n\npeer: 4VciX42jlIhxRO9YWta2SSmr6dFGrq8cOf4BBNWrVQM=\n  allowed ips: 10.0.0.2/32\n\npeer: JTQ+wAb8nbrU0FCcXtsPWBlHA8shTRhGAGvW5POce3k=\n  allowed ips: 10.0.0.3/32\n","timestamp":"2025-06-28T10:21:29.086Z"}
+{"assignedIPs":["10.0.0.4","10.0.0.2","10.0.0.3"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:21:29.087Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"knavx4Ypj3ILsyydSYfqAaYgCHKg50w2nXKWjRUSCEE=","service":"wireguard-server","timestamp":"2025-06-28T10:21:39.835Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: zz7G1RITpcWey/6Y80g51SZT4SRPuavK8oqxFi/DOUQ=\n  allowed ips: 10.0.0.4/32\n\npeer: 4VciX42jlIhxRO9YWta2SSmr6dFGrq8cOf4BBNWrVQM=\n  allowed ips: 10.0.0.2/32\n\npeer: JTQ+wAb8nbrU0FCcXtsPWBlHA8shTRhGAGvW5POce3k=\n  allowed ips: 10.0.0.3/32\n","timestamp":"2025-06-28T10:21:39.849Z"}
+{"assignedIPs":["10.0.0.4","10.0.0.2","10.0.0.3"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:21:39.850Z"}
+{"assignedIPs":["10.0.0.4","10.0.0.2","10.0.0.3"],"clientIP":"10.0.0.5","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:21:39.850Z"}
+{"level":"info","message":"Successfully added peer to WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:21:39.911Z"}
+{"clientIP":"10.0.0.5","level":"info","message":"Peer created successfully:","name":"Test IP 5","publicKey":"knavx4Ypj3ILsyydSYfqAaYgCHKg50w2nXKWjRUSCEE=","service":"wireguard-server","timestamp":"2025-06-28T10:21:39.986Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:26:04.747Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"zz7G1RITpcWey/6Y80g51SZT4SRPuavK8oqxFi/DOUQ=","service":"wireguard-server","timestamp":"2025-06-28T10:26:04.761Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:26:14.566Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"4VciX42jlIhxRO9YWta2SSmr6dFGrq8cOf4BBNWrVQM=","service":"wireguard-server","timestamp":"2025-06-28T10:26:14.580Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:26:19.723Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"JTQ+wAb8nbrU0FCcXtsPWBlHA8shTRhGAGvW5POce3k=","service":"wireguard-server","timestamp":"2025-06-28T10:26:19.743Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:26:27.777Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"knavx4Ypj3ILsyydSYfqAaYgCHKg50w2nXKWjRUSCEE=","service":"wireguard-server","timestamp":"2025-06-28T10:26:27.792Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n","timestamp":"2025-06-28T10:26:40.689Z"}
+{"assignedIPs":[],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:26:40.689Z"}
+{"level":"info","message":"🚀 WireGuard Proxy Server running on port 3000","service":"wireguard-server","timestamp":"2025-06-28T10:29:49.791Z"}
+{"level":"info","message":"📊 Health check: http://localhost:3000/health","service":"wireguard-server","timestamp":"2025-06-28T10:29:49.794Z"}
+{"level":"info","message":"🔗 Create peer: POST http://localhost:3000/api/create","service":"wireguard-server","timestamp":"2025-06-28T10:29:49.795Z"}
+{"level":"info","message":"❌ Delete peer: POST http://localhost:3000/api/delete","service":"wireguard-server","timestamp":"2025-06-28T10:29:49.795Z"}
+{"level":"info","message":"🐛 Debug status: GET http://localhost:3000/api/debug","service":"wireguard-server","timestamp":"2025-06-28T10:29:49.796Z"}
+{"level":"info","message":"🔐 API Key required for /api/* endpoints","service":"wireguard-server","timestamp":"2025-06-28T10:29:49.796Z"}
+{"ip":"::1","level":"warn","message":"Missing API key in request","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:30:03.304Z","userAgent":"curl/8.5.0"}
+{"ip":"::1","level":"warn","message":"Invalid API key provided","method":"POST","path":"/create","providedKey":"default-...","service":"wireguard-server","timestamp":"2025-06-28T10:30:10.381Z","userAgent":"curl/8.5.0"}
+{"level":"info","message":"🚀 WireGuard Proxy Server running on port 3000","service":"wireguard-server","timestamp":"2025-06-28T10:33:02.616Z"}
+{"level":"info","message":"📊 Health check: http://localhost:3000/health","service":"wireguard-server","timestamp":"2025-06-28T10:33:02.619Z"}
+{"level":"info","message":"🔗 Create peer: POST http://localhost:3000/api/create","service":"wireguard-server","timestamp":"2025-06-28T10:33:02.619Z"}
+{"level":"info","message":"❌ Delete peer: POST http://localhost:3000/api/delete","service":"wireguard-server","timestamp":"2025-06-28T10:33:02.620Z"}
+{"level":"info","message":"🐛 Debug status: GET http://localhost:3000/api/debug","service":"wireguard-server","timestamp":"2025-06-28T10:33:02.620Z"}
+{"level":"info","message":"🔐 API Key required for /api/* endpoints","service":"wireguard-server","timestamp":"2025-06-28T10:33:02.621Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:33:09.286Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"aKtIRrbqiv87N5XpD3++V6G7UZQb6Dx5ktthzUHZBxw=","service":"wireguard-server","timestamp":"2025-06-28T10:33:09.295Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n","timestamp":"2025-06-28T10:33:09.311Z"}
+{"assignedIPs":[],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:33:09.312Z"}
+{"assignedIPs":[],"clientIP":"10.0.0.2","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:33:09.313Z"}
+{"level":"info","message":"Successfully added peer to WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:33:09.372Z"}
+{"clientIP":"10.0.0.2","level":"info","message":"Peer created successfully:","name":"Test with correct auth","publicKey":"aKtIRrbqiv87N5XpD3++V6G7UZQb6Dx5ktthzUHZBxw=","service":"wireguard-server","timestamp":"2025-06-28T10:33:09.502Z"}
+{"ip":"::1","level":"warn","message":"Invalid API key provided","method":"POST","path":"/create","providedKey":"wrong-ap...","service":"wireguard-server","timestamp":"2025-06-28T10:33:17.469Z","userAgent":"curl/8.5.0"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"GET","path":"/debug","service":"wireguard-server","timestamp":"2025-06-28T10:33:28.528Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: aKtIRrbqiv87N5XpD3++V6G7UZQb6Dx5ktthzUHZBxw=\n  allowed ips: 10.0.0.2/32\n","timestamp":"2025-06-28T10:33:28.561Z"}
+{"assignedIPs":["10.0.0.2"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:33:28.561Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/delete","service":"wireguard-server","timestamp":"2025-06-28T10:33:38.622Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:33:38.693Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"aKtIRrbqiv87N5XpD3++V6G7UZQb6Dx5ktthzUHZBxw=","service":"wireguard-server","timestamp":"2025-06-28T10:33:38.710Z"}
+{"ip":"::ffff:54.86.50.139","level":"warn","message":"Invalid API key provided","method":"POST","path":"/create","providedKey":"your-api...","service":"wireguard-server","timestamp":"2025-06-28T10:37:49.298Z","userAgent":"PostmanRuntime/7.44.1"}
+{"ip":"::ffff:54.86.50.139","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:38:07.807Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=","service":"wireguard-server","timestamp":"2025-06-28T10:38:07.814Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n","timestamp":"2025-06-28T10:38:07.829Z"}
+{"assignedIPs":[],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:38:07.830Z"}
+{"assignedIPs":[],"clientIP":"10.0.0.2","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:38:07.830Z"}
+{"level":"info","message":"Successfully added peer to WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:38:07.890Z"}
+{"clientIP":"10.0.0.2","level":"info","message":"Peer created successfully:","name":"Test Device","publicKey":"jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=","service":"wireguard-server","timestamp":"2025-06-28T10:38:07.977Z"}
+{"level":"info","message":"🚀 WireGuard Proxy Server running on port 3000","service":"wireguard-server","timestamp":"2025-06-28T10:44:51.877Z"}
+{"level":"info","message":"📊 Health check: http://localhost:3000/health","service":"wireguard-server","timestamp":"2025-06-28T10:44:51.880Z"}
+{"level":"info","message":"🔗 Create peer: POST http://localhost:3000/api/create","service":"wireguard-server","timestamp":"2025-06-28T10:44:51.881Z"}
+{"level":"info","message":"❌ Delete peer: POST http://localhost:3000/api/delete","service":"wireguard-server","timestamp":"2025-06-28T10:44:51.881Z"}
+{"level":"info","message":"🐛 Debug status: GET http://localhost:3000/api/debug","service":"wireguard-server","timestamp":"2025-06-28T10:44:51.882Z"}
+{"level":"info","message":"🔐 API Key required for /api/* endpoints","service":"wireguard-server","timestamp":"2025-06-28T10:44:51.882Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:45:00.698Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"bQu7FMfJ5xq0UH2iug4NL0c2Z+4IjYZL8WZLHYVwhFk=","service":"wireguard-server","timestamp":"2025-06-28T10:45:00.719Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n","timestamp":"2025-06-28T10:45:00.749Z"}
+{"assignedIPs":["10.0.0.2"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:45:00.751Z"}
+{"assignedIPs":["10.0.0.2"],"clientIP":"10.0.0.3","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:45:00.751Z"}
+{"level":"info","message":"Successfully added peer to WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:45:00.852Z"}
+{"bandwidth":"100M","clientIP":"10.0.0.3","level":"info","message":"Peer created successfully:","name":"Test Bandwidth","publicKey":"bQu7FMfJ5xq0UH2iug4NL0c2Z+4IjYZL8WZLHYVwhFk=","service":"wireguard-server","timestamp":"2025-06-28T10:45:00.885Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:45:19.117Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"SpOy/YS3hTCNFuEvoj1BUhoWvDwmgG/qqM7N9nUQPDE=","service":"wireguard-server","timestamp":"2025-06-28T10:45:19.124Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: bQu7FMfJ5xq0UH2iug4NL0c2Z+4IjYZL8WZLHYVwhFk=\n  allowed ips: 10.0.0.3/32\n","timestamp":"2025-06-28T10:45:19.139Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.3"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:45:19.140Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.3"],"clientIP":"10.0.0.4","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:45:19.140Z"}
+{"level":"info","message":"Successfully added peer to WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:45:19.203Z"}
+{"bandwidth":"unlimited","clientIP":"10.0.0.4","level":"info","message":"Peer created successfully:","name":"Test Unlimited","publicKey":"SpOy/YS3hTCNFuEvoj1BUhoWvDwmgG/qqM7N9nUQPDE=","service":"wireguard-server","timestamp":"2025-06-28T10:45:19.218Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:45:29.142Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"D8KoSuYS/VLHC55IKexJH1tunpnTe6PE8lDFnPOSOyk=","service":"wireguard-server","timestamp":"2025-06-28T10:45:29.150Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: bQu7FMfJ5xq0UH2iug4NL0c2Z+4IjYZL8WZLHYVwhFk=\n  allowed ips: 10.0.0.3/32\n\npeer: SpOy/YS3hTCNFuEvoj1BUhoWvDwmgG/qqM7N9nUQPDE=\n  allowed ips: 10.0.0.4/32\n","timestamp":"2025-06-28T10:45:29.164Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.3","10.0.0.4"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:45:29.164Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.3","10.0.0.4"],"clientIP":"10.0.0.5","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:45:29.164Z"}
+{"level":"info","message":"Successfully added peer to WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:45:29.226Z"}
+{"bandwidth":"unlimited","clientIP":"10.0.0.5","level":"info","message":"Peer created successfully:","name":"Test Default","publicKey":"D8KoSuYS/VLHC55IKexJH1tunpnTe6PE8lDFnPOSOyk=","service":"wireguard-server","timestamp":"2025-06-28T10:45:29.239Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/delete","service":"wireguard-server","timestamp":"2025-06-28T10:45:39.065Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:45:39.141Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"bQu7FMfJ5xq0UH2iug4NL0c2Z+4IjYZL8WZLHYVwhFk=","service":"wireguard-server","timestamp":"2025-06-28T10:45:39.155Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/delete","service":"wireguard-server","timestamp":"2025-06-28T10:45:54.283Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:45:54.356Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"SpOy/YS3hTCNFuEvoj1BUhoWvDwmgG/qqM7N9nUQPDE=","service":"wireguard-server","timestamp":"2025-06-28T10:45:54.370Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/delete","service":"wireguard-server","timestamp":"2025-06-28T10:46:13.513Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server","service":"wireguard-server","timestamp":"2025-06-28T10:46:13.588Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"D8KoSuYS/VLHC55IKexJH1tunpnTe6PE8lDFnPOSOyk=","service":"wireguard-server","timestamp":"2025-06-28T10:46:13.601Z"}
+{"level":"info","message":"🚀 WireGuard Proxy Server running on port 3000","service":"wireguard-server","timestamp":"2025-06-28T10:49:09.336Z"}
+{"level":"info","message":"📊 Health check: http://localhost:3000/health","service":"wireguard-server","timestamp":"2025-06-28T10:49:09.339Z"}
+{"level":"info","message":"🔗 Create peer: POST http://localhost:3000/api/create","service":"wireguard-server","timestamp":"2025-06-28T10:49:09.340Z"}
+{"level":"info","message":"❌ Delete peer: POST http://localhost:3000/api/delete","service":"wireguard-server","timestamp":"2025-06-28T10:49:09.340Z"}
+{"level":"info","message":"🐛 Debug status: GET http://localhost:3000/api/debug","service":"wireguard-server","timestamp":"2025-06-28T10:49:09.341Z"}
+{"level":"info","message":"🔐 API Key required for /api/* endpoints","service":"wireguard-server","timestamp":"2025-06-28T10:49:09.341Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:49:18.594Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"lrHCIqenlZqq/B/B5lLipRkDSf0z92GsoHtQOaKN3wI=","service":"wireguard-server","timestamp":"2025-06-28T10:49:18.604Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n","timestamp":"2025-06-28T10:49:18.619Z"}
+{"assignedIPs":["10.0.0.2"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:49:18.620Z"}
+{"assignedIPs":["10.0.0.2"],"clientIP":"10.0.0.3","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:49:18.621Z"}
+{"bandwidth":"50M","clientIP":"10.0.0.3","level":"info","message":"Successfully added peer to WireGuard server with bandwidth control:","publicKey":"lrHCIqenlZqq/B/B5lLipRkDSf0z92GsoHtQOaKN3wI=","service":"wireguard-server","timestamp":"2025-06-28T10:49:18.698Z"}
+{"bandwidth":"50M","clientIP":"10.0.0.3","level":"info","message":"Peer created successfully:","name":"Test Real Bandwidth","publicKey":"lrHCIqenlZqq/B/B5lLipRkDSf0z92GsoHtQOaKN3wI=","service":"wireguard-server","timestamp":"2025-06-28T10:49:18.711Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"GET","path":"/debug","service":"wireguard-server","timestamp":"2025-06-28T10:49:50.873Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: lrHCIqenlZqq/B/B5lLipRkDSf0z92GsoHtQOaKN3wI=\n  allowed ips: 10.0.0.3/32\n","timestamp":"2025-06-28T10:49:50.904Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.3"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:49:50.905Z"}
+{"level":"info","message":"🚀 WireGuard Proxy Server running on port 3000","service":"wireguard-server","timestamp":"2025-06-28T10:51:36.787Z"}
+{"level":"info","message":"📊 Health check: http://localhost:3000/health","service":"wireguard-server","timestamp":"2025-06-28T10:51:36.791Z"}
+{"level":"info","message":"🔗 Create peer: POST http://localhost:3000/api/create","service":"wireguard-server","timestamp":"2025-06-28T10:51:36.791Z"}
+{"level":"info","message":"❌ Delete peer: POST http://localhost:3000/api/delete","service":"wireguard-server","timestamp":"2025-06-28T10:51:36.792Z"}
+{"level":"info","message":"🐛 Debug status: GET http://localhost:3000/api/debug","service":"wireguard-server","timestamp":"2025-06-28T10:51:36.792Z"}
+{"level":"info","message":"🔐 API Key required for /api/* endpoints","service":"wireguard-server","timestamp":"2025-06-28T10:51:36.792Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:51:41.767Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=","service":"wireguard-server","timestamp":"2025-06-28T10:51:41.777Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: lrHCIqenlZqq/B/B5lLipRkDSf0z92GsoHtQOaKN3wI=\n  allowed ips: 10.0.0.3/32\n","timestamp":"2025-06-28T10:51:41.792Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.3"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:51:41.794Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.3"],"clientIP":"10.0.0.4","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:51:41.794Z"}
+{"bandwidth":"100M","clientIP":"10.0.0.4","level":"info","message":"Successfully added peer to WireGuard server with bandwidth control:","publicKey":"G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=","service":"wireguard-server","timestamp":"2025-06-28T10:51:41.907Z"}
+{"bandwidth":"100M","clientIP":"10.0.0.4","level":"info","message":"Peer created successfully:","name":"Test Real TC","publicKey":"G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=","service":"wireguard-server","timestamp":"2025-06-28T10:51:41.921Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"GET","path":"/debug","service":"wireguard-server","timestamp":"2025-06-28T10:51:49.194Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: lrHCIqenlZqq/B/B5lLipRkDSf0z92GsoHtQOaKN3wI=\n  allowed ips: 10.0.0.3/32\n\npeer: G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=\n  allowed ips: 10.0.0.4/32\n","timestamp":"2025-06-28T10:51:49.239Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.3","10.0.0.4"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:51:49.240Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/delete","service":"wireguard-server","timestamp":"2025-06-28T10:52:18.968Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server with bandwidth cleanup","service":"wireguard-server","timestamp":"2025-06-28T10:52:19.094Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"lrHCIqenlZqq/B/B5lLipRkDSf0z92GsoHtQOaKN3wI=","service":"wireguard-server","timestamp":"2025-06-28T10:52:19.109Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:52:30.604Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"A6G+XA8MyI4HnNpoaiwwNB3x67U4MCruyy6wNP9aMXQ=","service":"wireguard-server","timestamp":"2025-06-28T10:52:30.611Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=\n  allowed ips: 10.0.0.4/32\n","timestamp":"2025-06-28T10:52:30.624Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:52:30.625Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4"],"clientIP":"10.0.0.3","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:52:30.625Z"}
+{"bandwidth":"unlimited","clientIP":"10.0.0.3","level":"info","message":"Successfully added peer to WireGuard server with bandwidth control:","publicKey":"A6G+XA8MyI4HnNpoaiwwNB3x67U4MCruyy6wNP9aMXQ=","service":"wireguard-server","timestamp":"2025-06-28T10:52:30.682Z"}
+{"bandwidth":"unlimited","clientIP":"10.0.0.3","level":"info","message":"Peer created successfully:","name":"Test Unlimited","publicKey":"A6G+XA8MyI4HnNpoaiwwNB3x67U4MCruyy6wNP9aMXQ=","service":"wireguard-server","timestamp":"2025-06-28T10:52:30.695Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"GET","path":"/debug","service":"wireguard-server","timestamp":"2025-06-28T10:52:44.583Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=\n  allowed ips: 10.0.0.4/32\n\npeer: A6G+XA8MyI4HnNpoaiwwNB3x67U4MCruyy6wNP9aMXQ=\n  allowed ips: 10.0.0.3/32\n","timestamp":"2025-06-28T10:52:44.628Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:52:44.628Z"}
+{"ip":"::ffff:54.86.50.139","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:55:22.508Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"/xAuexkiAZ3mtQIvldzEG4OxPiIV/EVSAJPXxgwe6Hs=","service":"wireguard-server","timestamp":"2025-06-28T10:55:22.515Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=\n  allowed ips: 10.0.0.4/32\n\npeer: A6G+XA8MyI4HnNpoaiwwNB3x67U4MCruyy6wNP9aMXQ=\n  allowed ips: 10.0.0.3/32\n","timestamp":"2025-06-28T10:55:22.529Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:55:22.530Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3"],"clientIP":"10.0.0.5","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:55:22.530Z"}
+{"bandwidth":"5M","clientIP":"10.0.0.5","level":"info","message":"Successfully added peer to WireGuard server with bandwidth control:","publicKey":"/xAuexkiAZ3mtQIvldzEG4OxPiIV/EVSAJPXxgwe6Hs=","service":"wireguard-server","timestamp":"2025-06-28T10:55:22.629Z"}
+{"bandwidth":"5M","clientIP":"10.0.0.5","level":"info","message":"Peer created successfully:","name":"iPhone","publicKey":"/xAuexkiAZ3mtQIvldzEG4OxPiIV/EVSAJPXxgwe6Hs=","service":"wireguard-server","timestamp":"2025-06-28T10:55:22.643Z"}
+{"ip":"::ffff:54.86.50.139","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T10:56:31.848Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"HXwESpEpYU9mEntN909JbC9H/v7P1PA7+BYDRmafOiI=","service":"wireguard-server","timestamp":"2025-06-28T10:56:31.855Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=\n  allowed ips: 10.0.0.4/32\n\npeer: A6G+XA8MyI4HnNpoaiwwNB3x67U4MCruyy6wNP9aMXQ=\n  allowed ips: 10.0.0.3/32\n\npeer: /xAuexkiAZ3mtQIvldzEG4OxPiIV/EVSAJPXxgwe6Hs=\n  allowed ips: 10.0.0.5/32\n","timestamp":"2025-06-28T10:56:31.869Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3","10.0.0.5"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T10:56:31.870Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3","10.0.0.5"],"clientIP":"10.0.0.6","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T10:56:31.870Z"}
+{"bandwidth":"105M","clientIP":"10.0.0.6","level":"info","message":"Successfully added peer to WireGuard server with bandwidth control:","publicKey":"HXwESpEpYU9mEntN909JbC9H/v7P1PA7+BYDRmafOiI=","service":"wireguard-server","timestamp":"2025-06-28T10:56:31.970Z"}
+{"bandwidth":"105M","clientIP":"10.0.0.6","level":"info","message":"Peer created successfully:","name":"iPhone","publicKey":"HXwESpEpYU9mEntN909JbC9H/v7P1PA7+BYDRmafOiI=","service":"wireguard-server","timestamp":"2025-06-28T10:56:31.983Z"}
+{"ip":"::ffff:54.86.50.139","level":"info","message":"API key validated successfully","method":"POST","path":"/delete","service":"wireguard-server","timestamp":"2025-06-28T10:57:49.582Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server with bandwidth cleanup","service":"wireguard-server","timestamp":"2025-06-28T10:57:49.696Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"/xAuexkiAZ3mtQIvldzEG4OxPiIV/EVSAJPXxgwe6Hs=","service":"wireguard-server","timestamp":"2025-06-28T10:57:49.709Z"}
+{"ip":"::ffff:54.86.50.139","level":"info","message":"API key validated successfully","method":"POST","path":"/delete","service":"wireguard-server","timestamp":"2025-06-28T10:58:26.750Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server with bandwidth cleanup","service":"wireguard-server","timestamp":"2025-06-28T10:58:26.860Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"HXwESpEpYU9mEntN909JbC9H/v7P1PA7+BYDRmafOiI=","service":"wireguard-server","timestamp":"2025-06-28T10:58:26.873Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"GET","path":"/debug","service":"wireguard-server","timestamp":"2025-06-28T11:00:44.519Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=\n  allowed ips: 10.0.0.4/32\n\npeer: A6G+XA8MyI4HnNpoaiwwNB3x67U4MCruyy6wNP9aMXQ=\n  allowed ips: 10.0.0.3/32\n","timestamp":"2025-06-28T11:00:44.560Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T11:00:44.561Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T11:00:57.594Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"OfOhiYep5aqNv44Y0JD24DM9a2VO2rB8A9YhBoyLCFg=","service":"wireguard-server","timestamp":"2025-06-28T11:00:57.601Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=\n  allowed ips: 10.0.0.4/32\n\npeer: A6G+XA8MyI4HnNpoaiwwNB3x67U4MCruyy6wNP9aMXQ=\n  allowed ips: 10.0.0.3/32\n","timestamp":"2025-06-28T11:00:57.616Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T11:00:57.616Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3"],"clientIP":"10.0.0.5","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T11:00:57.616Z"}
+{"bandwidth":"50M","clientIP":"10.0.0.5","level":"info","message":"Successfully added peer to WireGuard server with bandwidth control:","publicKey":"OfOhiYep5aqNv44Y0JD24DM9a2VO2rB8A9YhBoyLCFg=","service":"wireguard-server","timestamp":"2025-06-28T11:00:57.722Z"}
+{"bandwidth":"50M","clientIP":"10.0.0.5","level":"info","message":"Peer created successfully:","name":"Audit Test","publicKey":"OfOhiYep5aqNv44Y0JD24DM9a2VO2rB8A9YhBoyLCFg=","service":"wireguard-server","timestamp":"2025-06-28T11:00:57.736Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/delete","service":"wireguard-server","timestamp":"2025-06-28T11:01:12.352Z"}
+{"level":"info","message":"Successfully removed peer from WireGuard server with bandwidth cleanup","service":"wireguard-server","timestamp":"2025-06-28T11:01:12.471Z"}
+{"level":"info","message":"Peer deleted successfully:","publicKey":"OfOhiYep5aqNv44Y0JD24DM9a2VO2rB8A9YhBoyLCFg=","service":"wireguard-server","timestamp":"2025-06-28T11:01:12.485Z"}
+{"ip":"::1","level":"warn","message":"Invalid API key provided","method":"POST","path":"/create","providedKey":"wrong-ke...","service":"wireguard-server","timestamp":"2025-06-28T11:01:15.901Z","userAgent":"curl/8.5.0"}
+{"level":"info","message":"🚀 WireGuard Proxy Server running on port 3000","service":"wireguard-server","timestamp":"2025-06-28T11:02:31.539Z"}
+{"level":"info","message":"📊 Health check: http://localhost:3000/health","service":"wireguard-server","timestamp":"2025-06-28T11:02:31.543Z"}
+{"level":"info","message":"🔗 Create peer: POST http://localhost:3000/api/create","service":"wireguard-server","timestamp":"2025-06-28T11:02:31.543Z"}
+{"level":"info","message":"❌ Delete peer: POST http://localhost:3000/api/delete","service":"wireguard-server","timestamp":"2025-06-28T11:02:31.544Z"}
+{"level":"info","message":"🐛 Debug status: GET http://localhost:3000/api/debug","service":"wireguard-server","timestamp":"2025-06-28T11:02:31.544Z"}
+{"level":"info","message":"🔐 API Key required for /api/* endpoints","service":"wireguard-server","timestamp":"2025-06-28T11:02:31.545Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T11:02:41.933Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"jSEQReiIGQ0FbPIPrkfDJcSjvJT3tuSTv0FYJCVAJlg=","service":"wireguard-server","timestamp":"2025-06-28T11:02:41.942Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=\n  allowed ips: 10.0.0.4/32\n\npeer: A6G+XA8MyI4HnNpoaiwwNB3x67U4MCruyy6wNP9aMXQ=\n  allowed ips: 10.0.0.3/32\n","timestamp":"2025-06-28T11:02:41.958Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T11:02:41.959Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3"],"clientIP":"10.0.0.5","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T11:02:41.960Z"}
+{"bandwidth":"75M","clientIP":"10.0.0.5","level":"info","message":"Successfully added peer to WireGuard server with bandwidth control:","publicKey":"jSEQReiIGQ0FbPIPrkfDJcSjvJT3tuSTv0FYJCVAJlg=","service":"wireguard-server","timestamp":"2025-06-28T11:02:42.081Z"}
+{"bandwidth":"75M","clientIP":"10.0.0.5","level":"info","message":"Peer created successfully:","name":"Final Test","publicKey":"jSEQReiIGQ0FbPIPrkfDJcSjvJT3tuSTv0FYJCVAJlg=","service":"wireguard-server","timestamp":"2025-06-28T11:02:42.096Z"}
+{"ip":"::1","level":"info","message":"API key validated successfully","method":"POST","path":"/create","service":"wireguard-server","timestamp":"2025-06-28T11:02:48.219Z"}
+{"level":"info","message":"Generated key pair:","publicKey":"y2V4aMVmM9tFiETCxqa9ndlwXNnr22BJoSbSnD2jJBI=","service":"wireguard-server","timestamp":"2025-06-28T11:02:48.227Z"}
+{"level":"info","message":"WireGuard Status:","service":"wireguard-server","status":"interface: wg0\n  public key: Qd2mXBN+tzezclC5BeJRViCpb77vpS0ckfViFrRmIA8=\n  private key: (hidden)\n  listening port: 51820\n\npeer: jhvcmc/Ucm9ap/4mHzQyIT1r9R/84IFHuTkHEDO/rlo=\n  allowed ips: 10.0.0.2/32\n\npeer: G/+BKYLSZ/mqEeH6ImdMI7JgEYAxVGFO/XdrzkZvQmI=\n  allowed ips: 10.0.0.4/32\n\npeer: A6G+XA8MyI4HnNpoaiwwNB3x67U4MCruyy6wNP9aMXQ=\n  allowed ips: 10.0.0.3/32\n\npeer: jSEQReiIGQ0FbPIPrkfDJcSjvJT3tuSTv0FYJCVAJlg=\n  allowed ips: 10.0.0.5/32\n","timestamp":"2025-06-28T11:02:48.241Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3","10.0.0.5"],"level":"info","message":"Found assigned IPs:","service":"wireguard-server","timestamp":"2025-06-28T11:02:48.241Z"}
+{"assignedIPs":["10.0.0.2","10.0.0.4","10.0.0.3","10.0.0.5"],"clientIP":"10.0.0.6","level":"info","message":"Selected IP for new peer:","service":"wireguard-server","timestamp":"2025-06-28T11:02:48.242Z"}
+{"bandwidth":"75M","clientIP":"10.0.0.6","level":"info","message":"Successfully added peer to WireGuard server with bandwidth control:","publicKey":"y2V4aMVmM9tFiETCxqa9ndlwXNnr22BJoSbSnD2jJBI=","service":"wireguard-server","timestamp":"2025-06-28T11:02:48.344Z"}
+{"bandwidth":"75M","clientIP":"10.0.0.6","level":"info","message":"Peer created successfully:","name":"Final Test","publicKey":"y2V4aMVmM9tFiETCxqa9ndlwXNnr22BJoSbSnD2jJBI=","service":"wireguard-server","timestamp":"2025-06-28T11:02:48.358Z"}
