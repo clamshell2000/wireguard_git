@@ -1,5 +1,69 @@
 ---
-description:
-globs:
+description: 
+globs: 
 alwaysApply: false
 ---
+/**
+ * TASK: Implement a production-grade Express API endpoint: POST /api/update-allowed-ips
+ * 
+ * PURPOSE:
+ *  Allow users to customize their WireGuard peer routing by:
+ *    - Excluding specific IPs from VPN tunnel (i.e., use local internet)
+ *    - Including specific IPs to force through VPN
+ *    - OR completely overriding AllowedIPs
+ *
+ * SYSTEM CONTEXT:
+ *  - WireGuard config file path: /etc/wireguard/wg0.conf
+ *  - Each peer is uniquely identified by its public_key
+ *  - [Peer] blocks contain an `AllowedIPs = ...` line
+ *  - Default tunnel: full-tunnel via `0.0.0.0/0`
+ *  - The system runs in a Linux shell (spawn, child_process supported)
+ * 
+ * API INPUT STRUCTURE:
+ * {
+ *   public_key: string,             // Required – identifies the peer
+ *   include_ips?: string[],         // Optional – CIDR IPs to force through VPN
+ *   exclude_ips?: string[],         // Optional – IPs to bypass VPN
+ *   allowed_ips?: string            // Optional – if present, completely overrides
+ * }
+ *
+ * BEHAVIOR:
+ * - If `allowed_ips` is provided → override `AllowedIPs = ...` completely
+ * - Else → calculate new AllowedIPs as:
+ *     (["0.0.0.0/0"] + include_ips) - exclude_ips
+ *   - Validate all IPs are valid IPv4 or CIDR format
+ *   - Remove any overlap (exclude takes priority)
+ * 
+ * IMPLEMENTATION STEPS:
+ * 1. Read the `/etc/wireguard/wg0.conf` file
+ * 2. Find the [Peer] block matching the given `public_key`
+ *    - If not found → return 404 error
+ * 3. Replace the existing `AllowedIPs = ...` line for that peer
+ * 4. Ensure formatting is preserved and only the correct peer is changed
+ * 5. Save a backup of wg0.conf (e.g., `wg0.conf.bak`)
+ * 6. Write the updated file to `/etc/wireguard/wg0.conf`
+ * 7. Run reload sequence:
+ *     - `wg-quick strip wg0 > /tmp/wg0.stripped.conf`
+ *     - `wg syncconf wg0 /tmp/wg0.stripped.conf`
+ * 
+ * EXTRAS:
+ * - Use a helper like `isValidCIDR(ip: string)` for validation
+ * - Use `child_process.spawn` or `exec` with `bash -c` for safe execution
+ * - Log before/after AllowedIPs for audit trail
+ * - Return updated AllowedIPs list in response
+ * 
+ * RETURN:
+ * JSON object:
+ * {
+ *   success: true,
+ *   new_allowed_ips: string[],
+ *   excluded?: string[],
+ *   message: string,
+ *   timestamp: string
+ * }
+ * 
+ * SAFETY:
+ * - No domains allowed in exclude_ips/include_ips (validate input!)
+ * - Use safe file write, and atomic replace if possible
+ * - Prevent concurrent writes to wg0.conf (optional: use a lock)
+ */

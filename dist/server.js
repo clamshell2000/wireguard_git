@@ -40,7 +40,7 @@ app.use((err, req, res, next) => {
         timestamp: new Date().toISOString()
     });
 });
-app.listen(app_1.config.port, () => {
+app.listen(app_1.config.port, '0.0.0.0', () => {
     logger_1.logger.info(`🚀 WireGuard Proxy Server running on port ${app_1.config.port}`);
     logger_1.logger.info(`📊 Health check: http://localhost:${app_1.config.port}/health`);
     logger_1.logger.info(`🔗 Create peer: POST http://localhost:${app_1.config.port}/api/create`);

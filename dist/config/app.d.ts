@@ -10,6 +10,8 @@ export declare const config: {
         readonly dns: string;
         readonly serverPublicKey: string;
         readonly serverEndpoint: string;
+        readonly defaultMonthlyDataLimitGB: number;
+        readonly dataResetDay: number;
     };
     readonly isDevelopment: boolean;
 };

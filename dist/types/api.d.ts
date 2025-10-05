@@ -9,6 +9,9 @@ export interface Device {
     last_connected?: string;
     is_active: boolean;
     config?: string;
+    monthly_data_limit_gb?: number;
+    current_month_usage_gb?: number;
+    data_reset_date?: string;
 }
 export interface User {
     id: string;
@@ -52,10 +55,12 @@ export interface CreateDeviceRequest {
     user_id: string;
     name: string;
     public_key?: string;
+    monthly_data_limit_gb?: number;
 }
 export interface UpdateDeviceRequest {
     name?: string;
     is_active?: boolean;
+    monthly_data_limit_gb?: number;
 }
 export interface WebhookRequest {
     action: 'delete_user' | 'suspend_user' | 'activate_user';
@@ -66,5 +71,81 @@ export interface ConfigResponse {
     config: string;
     qr_code: string;
     device: Device;
+}
+export interface UpdateAllowedIPsRequest {
+    public_key: string;
+    include_ips?: string[];
+    exclude_ips?: string[];
+    allowed_ips?: string;
+}
+export interface UpdateAllowedIPsResponse {
+    success: boolean;
+    new_allowed_ips: string[];
+    excluded?: string[];
+    included?: string[];
+    message: string;
+    timestamp: string;
+}
+export interface UpdateBandwidthRequest {
+    public_key?: string;
+    client_ip?: string;
+    limit_mbps: number;
+}
+export interface UpdateBandwidthResponse {
+    success: boolean;
+    client_ip: string;
+    old_limit_mbps: number;
+    new_limit_mbps: number;
+    message: string;
+    timestamp: string;
+}
+export interface ListBandwidthResponse {
+    success: boolean;
+    peer_limits: Array<{
+        ip: string;
+        limit_mbps: number;
+        public_key?: string;
+    }>;
+    message: string;
+    timestamp: string;
+}
+export interface MonthlyDataUsage {
+    peer_ip: string;
+    public_key?: string;
+    monthly_limit_gb: number;
+    current_usage_gb: number;
+    usage_percentage: number;
+    bytes_rx: number;
+    bytes_tx: number;
+    total_bytes: number;
+    reset_date: string;
+    is_limit_exceeded: boolean;
+}
+export interface UpdateMonthlyDataLimitRequest {
+    public_key?: string;
+    client_ip?: string;
+    monthly_limit_gb: number;
+}
+export interface UpdateMonthlyDataLimitResponse {
+    success: boolean;
+    client_ip: string;
+    old_limit_gb: number;
+    new_limit_gb: number;
+    current_usage_gb: number;
+    usage_percentage: number;
+    message: string;
+    timestamp: string;
+}
+export interface MonthlyDataUsageResponse {
+    success: boolean;
+    data_usage: MonthlyDataUsage[];
+    message: string;
+    timestamp: string;
+}
+export interface PeerDataUsageResponse {
+    success: boolean;
+    data_usage: MonthlyDataUsage;
+    message: string;
+    timestamp: string;
 }
 //# sourceMappingURL=api.d.ts.map

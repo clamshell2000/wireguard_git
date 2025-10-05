@@ -1,4 +1,4 @@
-import { isValidWireGuardKey } from './wireguard';
+import { isValidWireGuardKey, isValidCIDR } from './wireguard';
 
 /**
  * Input validation utilities for security
@@ -165,4 +165,29 @@ export function validatePagination(page?: any, limit?: any): { page: number; lim
     page: Math.max(1, Math.min(pageNum, 1000)), // Max 1000 pages
     limit: Math.max(1, Math.min(limitNum, 100)) // Max 100 items per page
   };
+}
+
+/**
+ * Validate IPv4 CIDR format array
+ */
+export function validateAllowedIPs(allowedIPs: string[]): ValidationResult {
+  if (!Array.isArray(allowedIPs)) {
+    return { isValid: false, error: 'Allowed IPs must be an array' };
+  }
+  
+  if (allowedIPs.length === 0) {
+    return { isValid: false, error: 'At least one allowed IP is required' };
+  }
+  
+  for (const cidr of allowedIPs) {
+    if (!cidr || typeof cidr !== 'string') {
+      return { isValid: false, error: 'Each allowed IP must be a non-empty string' };
+    }
+    
+    if (!isValidCIDR(cidr)) {
+      return { isValid: false, error: `Invalid IPv4 CIDR format: ${cidr}` };
+    }
+  }
+  
+  return { isValid: true };
 } 

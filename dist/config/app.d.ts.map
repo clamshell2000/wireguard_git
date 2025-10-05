@@ -1,1 +1,1 @@
-{"version":3,"file":"app.d.ts","sourceRoot":"","sources":["../../src/config/app.ts"],"names":[],"mappings":"AAKA,eAAO,MAAM,MAAM;;;;;;;;;;;;;;CAuBT,CAAC;AAGX,wBAAgB,cAAc,IAAI,IAAI,CAYrC"}
+{"version":3,"file":"app.d.ts","sourceRoot":"","sources":["../../src/config/app.ts"],"names":[],"mappings":"AAKA,eAAO,MAAM,MAAM;;;;;;;;;;;;;;;;CA0BT,CAAC;AAGX,wBAAgB,cAAc,IAAI,IAAI,CAYrC"}

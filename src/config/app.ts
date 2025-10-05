@@ -20,6 +20,9 @@ export const config = {
     dns: process.env.WIREGUARD_DNS || '8.8.8.8',
     serverPublicKey: process.env.WIREGUARD_SERVER_PUBLIC_KEY || 'YOUR_SERVER_PUBLIC_KEY',
     serverEndpoint: process.env.WIREGUARD_SERVER_ENDPOINT || 'your-server.com',
+    // Monthly data limits
+    defaultMonthlyDataLimitGB: parseInt(process.env.DEFAULT_MONTHLY_DATA_LIMIT_GB || '2', 10),
+    dataResetDay: parseInt(process.env.DATA_RESET_DAY || '1', 10), // 1st day of month
   },
   
   // Development flag

@@ -53,7 +53,7 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 });
 
 // Start server
-app.listen(config.port, () => {
+app.listen(config.port, '0.0.0.0', () => {
   logger.info(`🚀 WireGuard Proxy Server running on port ${config.port}`);
   logger.info(`📊 Health check: http://localhost:${config.port}/health`);
   logger.info(`🔗 Create peer: POST http://localhost:${config.port}/api/create`);

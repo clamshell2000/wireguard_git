@@ -1,0 +1,596 @@
+{
+  "info": {
+    "name": "WireGuard VPN Manager API",
+    "description": "Complete API collection for WireGuard VPN management including peer creation, deletion, bandwidth control, and data usage tracking",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://103.182.16.26:3000",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "your-api-key-here",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Core Peer Management",
+      "item": [
+        {
+          "name": "Create Peer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My Device\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "create"]
+            },
+            "description": "Create a new WireGuard peer and return configuration. No automatic bandwidth or data limits are applied - central server will manage these."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"My Device\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/create",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "create"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"public_key\": \"abc123...\",\n    \"private_key\": \"def456...\",\n    \"client_ip\": \"10.0.0.2\",\n    \"config\": \"[Interface]\\nPrivateKey = ...\\n[Peer]\\n...\",\n    \"bandwidth_limit_mbps\": 0,\n    \"monthly_data_limit_gb\": 0,\n    \"current_month_usage_gb\": 0\n  },\n  \"message\": \"Peer created successfully without automatic limits - central server will manage bandwidth and data limits\",\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Peer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"public_key\": \"PEER_PUBLIC_KEY_HERE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/delete",
+              "host": ["{{base_url}}"],
+              "path": ["api", "delete"]
+            },
+            "description": "Delete a WireGuard peer by public key. Automatically removes bandwidth limits and data tracking."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"public_key\": \"PEER_PUBLIC_KEY_HERE\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/delete",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "delete"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Peer deleted successfully\",\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Core operations for creating and deleting WireGuard peers"
+    },
+    {
+      "name": "Bandwidth Management",
+      "item": [
+        {
+          "name": "Update Bandwidth Limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"public_key\": \"PEER_PUBLIC_KEY_HERE\",\n  \"limit_mbps\": 50\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/update-bandwidth",
+              "host": ["{{base_url}}"],
+              "path": ["api", "update-bandwidth"]
+            },
+            "description": "Update bandwidth limit for a specific peer. Can use either public_key or client_ip to identify the peer. Limit must be between 1-1000 Mbps."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"public_key\": \"PEER_PUBLIC_KEY_HERE\",\n  \"limit_mbps\": 50\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/update-bandwidth",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "update-bandwidth"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"client_ip\": \"10.0.0.2\",\n  \"old_limit_mbps\": 10,\n  \"new_limit_mbps\": 50,\n  \"message\": \"Bandwidth limit updated successfully\",\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Bandwidth Limit by IP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_ip\": \"10.0.0.2\",\n  \"limit_mbps\": 100\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/update-bandwidth",
+              "host": ["{{base_url}}"],
+              "path": ["api", "update-bandwidth"]
+            },
+            "description": "Alternative method to update bandwidth limit using client IP instead of public key."
+          }
+        },
+        {
+          "name": "List Bandwidth Limits",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/bandwidth-limits",
+              "host": ["{{base_url}}"],
+              "path": ["api", "bandwidth-limits"]
+            },
+            "description": "Get bandwidth limits for all peers with their IP addresses and public keys."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/bandwidth-limits",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "bandwidth-limits"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"peer_limits\": [\n    {\n      \"ip\": \"10.0.0.2\",\n      \"limit_mbps\": 50,\n      \"public_key\": \"abc123...\"\n    }\n  ],\n  \"message\": \"Found 1 peers with bandwidth limits\",\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Bandwidth control and monitoring for WireGuard peers"
+    },
+    {
+      "name": "Monthly Data Management",
+      "item": [
+        {
+          "name": "Update Monthly Data Limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"public_key\": \"PEER_PUBLIC_KEY_HERE\",\n  \"monthly_limit_gb\": 5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/update-monthly-limit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "update-monthly-limit"]
+            },
+            "description": "Update monthly data limit for a specific peer. Can use either public_key or client_ip. Limit must be between 1-100 GB."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"public_key\": \"PEER_PUBLIC_KEY_HERE\",\n  \"monthly_limit_gb\": 5\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/update-monthly-limit",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "update-monthly-limit"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"client_ip\": \"10.0.0.2\",\n  \"old_limit_gb\": 2,\n  \"new_limit_gb\": 5,\n  \"current_usage_gb\": 1.25,\n  \"usage_percentage\": 25.0,\n  \"message\": \"Monthly data limit updated successfully\",\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Peer Data Usage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/data-usage/10.0.0.2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "data-usage", "10.0.0.2"]
+            },
+            "description": "Get monthly data usage for a specific peer by IP address."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/data-usage/10.0.0.2",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "data-usage", "10.0.0.2"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data_usage\": {\n    \"peer_ip\": \"10.0.0.2\",\n    \"public_key\": \"abc123...\",\n    \"monthly_limit_gb\": 2,\n    \"current_usage_gb\": 1.25,\n    \"usage_percentage\": 62.5,\n    \"bytes_rx\": 0,\n    \"bytes_tx\": 0,\n    \"total_bytes\": 1342177280,\n    \"reset_date\": \"2024-02-01T00:00:00.000Z\",\n    \"is_limit_exceeded\": false\n  },\n  \"message\": \"Data usage retrieved successfully\",\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List All Data Usage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/data-usage",
+              "host": ["{{base_url}}"],
+              "path": ["api", "data-usage"]
+            },
+            "description": "Get monthly data usage for all peers with tracking."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/data-usage",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "data-usage"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data_usage\": [\n    {\n      \"peer_ip\": \"10.0.0.2\",\n      \"public_key\": \"abc123...\",\n      \"monthly_limit_gb\": 2,\n      \"current_usage_gb\": 1.25,\n      \"usage_percentage\": 62.5,\n      \"bytes_rx\": 0,\n      \"bytes_tx\": 0,\n      \"total_bytes\": 1342177280,\n      \"reset_date\": \"2024-02-01T00:00:00.000Z\",\n      \"is_limit_exceeded\": false\n    }\n  ],\n  \"message\": \"Found 1 peers with data usage tracking\",\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Monthly data usage tracking and limits management"
+    },
+    {
+      "name": "Advanced Routing Control",
+      "item": [
+        {
+          "name": "Update Allowed IPs (Planned)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"public_key\": \"PEER_PUBLIC_KEY_HERE\",\n  \"include_ips\": [\"192.168.1.0/24\"],\n  \"exclude_ips\": [\"8.8.8.8\", \"1.1.1.1\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/update-allowed-ips",
+              "host": ["{{base_url}}"],
+              "path": ["api", "update-allowed-ips"]
+            },
+            "description": "Customize WireGuard peer routing by excluding specific IPs from VPN tunnel or including specific IPs to force through VPN. This endpoint is planned for implementation."
+          },
+          "response": [
+            {
+              "name": "Success Response (Planned)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"public_key\": \"PEER_PUBLIC_KEY_HERE\",\n  \"include_ips\": [\"192.168.1.0/24\"],\n  \"exclude_ips\": [\"8.8.8.8\", \"1.1.1.1\"]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/update-allowed-ips",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "update-allowed-ips"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"new_allowed_ips\": [\"0.0.0.0/0\", \"192.168.1.0/24\"],\n  \"excluded\": [\"8.8.8.8\", \"1.1.1.1\"],\n  \"message\": \"AllowedIPs updated successfully\",\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Override Allowed IPs (Planned)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"public_key\": \"PEER_PUBLIC_KEY_HERE\",\n  \"allowed_ips\": \"192.168.1.0/24, 10.0.0.0/8\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/update-allowed-ips",
+              "host": ["{{base_url}}"],
+              "path": ["api", "update-allowed-ips"]
+            },
+            "description": "Completely override AllowedIPs for a peer. When allowed_ips is provided, it completely replaces the existing AllowedIPs configuration."
+          }
+        }
+      ],
+      "description": "Advanced routing control for customizing VPN tunnel behavior (planned feature)"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-generate timestamp for requests",
+          "pm.globals.set('timestamp', new Date().toISOString());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Basic response validation",
+          "pm.test('Response time is less than 5000ms', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+          "});",
+          "",
+          "pm.test('Response has success field', function () {",
+          "    const jsonData = pm.response.json();",
+          "    pm.expect(jsonData).to.have.property('success');",
+          "});",
+          "",
+          "pm.test('Response has timestamp', function () {",
+          "    const jsonData = pm.response.json();",
+          "    pm.expect(jsonData).to.have.property('timestamp');",
+          "});"
+        ]
+      }
+    }
+  ]
+}

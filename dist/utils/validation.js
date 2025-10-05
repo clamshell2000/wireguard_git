@@ -8,6 +8,7 @@ exports.validateInviteToken = validateInviteToken;
 exports.validateId = validateId;
 exports.sanitizeString = sanitizeString;
 exports.validatePagination = validatePagination;
+exports.validateAllowedIPs = validateAllowedIPs;
 const wireguard_1 = require("./wireguard");
 function validateEmail(email) {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -108,5 +109,22 @@ function validatePagination(page, limit) {
         page: Math.max(1, Math.min(pageNum, 1000)),
         limit: Math.max(1, Math.min(limitNum, 100))
     };
+}
+function validateAllowedIPs(allowedIPs) {
+    if (!Array.isArray(allowedIPs)) {
+        return { isValid: false, error: 'Allowed IPs must be an array' };
+    }
+    if (allowedIPs.length === 0) {
+        return { isValid: false, error: 'At least one allowed IP is required' };
+    }
+    for (const cidr of allowedIPs) {
+        if (!cidr || typeof cidr !== 'string') {
+            return { isValid: false, error: 'Each allowed IP must be a non-empty string' };
+        }
+        if (!(0, wireguard_1.isValidCIDR)(cidr)) {
+            return { isValid: false, error: `Invalid IPv4 CIDR format: ${cidr}` };
+        }
+    }
+    return { isValid: true };
 }
 //# sourceMappingURL=validation.js.map

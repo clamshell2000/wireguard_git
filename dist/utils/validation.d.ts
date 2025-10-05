@@ -13,4 +13,5 @@ export declare function validatePagination(page?: any, limit?: any): {
     page: number;
     limit: number;
 };
+export declare function validateAllowedIPs(allowedIPs: string[]): ValidationResult;
 //# sourceMappingURL=validation.d.ts.map
